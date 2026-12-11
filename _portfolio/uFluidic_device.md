@@ -10,13 +10,7 @@ toc_label: "Table of Contents"
 toc_sticky: true
 toc_icon: bars
 
-feature_row:
-  - image_path: assets/img/uFluidic_mold-h.jpeg
-    alt: "Resin printed mold"
-    excerpt: "The Form 4 resin-printed mold. Anything solid on the mold becomes a void in the PDMS."
-  - image_path: assets/img/uFluidic_casting-h.jpeg
-    alt: "Cast PDMS device"
-    excerpt: "The cast PDMS device, ready to be plasma bonded to a glass slide."
+
 
 ---
 
@@ -86,7 +80,7 @@ Here are some important steps to creating a uFluidic device with Resin printing:
 4.Plasma bond to glass. Both the PDMS and the extra-wide glass slide are plasma treated, then pressed together to seal the channels.
 
 <figure>
-  <img src="{{ '/assets/img/uFluidic_Plasma-Treating-Image.jpg' | relative_url }}" alt="Plasma treating the PDMS device and glass slide" style="max-width:100%;">
+  <img src="{{ '/assets/img/uFluidic_Plasma-Treating-Image.jpeg' | relative_url }}" alt="Plasma treating the PDMS device and glass slide" style="max-width:100%;">
   <figcaption>The PDMS device and glass slide inside the plasma chamber.</figcaption>
 </figure>
 
@@ -122,4 +116,3 @@ figure { margin: 1.5em 0; }
 figcaption { font-size: 0.85em; text-align: center; font-style: italic; }
 </style>
 
-{% include feature_row type="half" %}
