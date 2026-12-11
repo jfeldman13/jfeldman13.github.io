@@ -2,7 +2,8 @@
 title: "Enhanced Pinched Flow Fractionation Device"
 excerpt: "A resin-printed mold and PDMS-cast microfluidic chip that sorts 53-63 μm and 125-150 μm particles into separate outlets using enhanced pinched flow fractionation."
 header:
-  teaser: assets/img/uFluidic_casting.jpeg
+  image: assets/img/ufluidic_original_design-h.jpeg
+  teaser: assets/img/uFluidic_casting-h.jpeg
 
 toc: true
 toc_label: "Table of Contents"
@@ -10,10 +11,10 @@ toc_sticky: true
 toc_icon: bars
 
 feature_row:
-  - image_path: assets/img/uFluidic_mold.jpeg
+  - image_path: assets/img/uFluidic_mold-h.jpeg
     alt: "Resin printed mold"
     excerpt: "The Form 4 resin-printed mold. Anything solid on the mold becomes a void in the PDMS."
-  - image_path: assets/img/uFluidic_casting.jpeg
+  - image_path: assets/img/uFluidic_casting-h.jpeg
     alt: "Cast PDMS device"
     excerpt: "The cast PDMS device, ready to be plasma bonded to a glass slide."
 
@@ -35,38 +36,60 @@ One application is separating red blood cells from whole blood. Unlike filters, 
 
 # Design
 
-The chip sorts particles of 53-63 μm and 125-150 μm. The pinch is 0.6 mm wide and the channels are 0.3 mm tall, a 2:1 ratio. The broad section is 19 mm wide, about 63:1. The sketch and Fusion parameters are shown below.
+The chip sorts particles of 53-63 μm and 125-150 μm. The pinch is 0.6 mm wide and the channels are 0.3 mm tall, a 2:1 ratio. The broad section is 19 mm wide, about 63:1. The sketch shows the layout from the two inlets on the left to the three outlets on the right, and the parameters below it drive every dimension.
 
-<img src="{{ '/assets/img/uFluidic_Sketch.png' | relative_url }}" alt="Fusion sketch of the PFF device" style="max-width:100%;">
+<figure>
+  <img src="{{ '/assets/img/uFluidic_Sketch.png' | relative_url }}" alt="Fusion sketch of the PFF device" style="max-width:100%;">
+  <figcaption>Fusion sketch: inlets (left), pinch and broadening section, snake divider, and the three outlets (right).</figcaption>
+</figure>
 
-<img src="{{ '/assets/img/uFluidic_parameters.png' | relative_url }}" alt="Fusion user parameters" style="max-width:100%;">
+<figure>
+  <img src="{{ '/assets/img/uFluidic_parameters.png' | relative_url }}" alt="Fusion user parameters" style="max-width:100%;">
+  <figcaption>Fusion user parameters. The particle positions from the PFF equation are calculated directly from the pinch and broad widths.</figcaption>
+</figure>
 
 I placed the outlet boundaries using the PFF equation. Small particles land about 18.1 mm from the bottom wall and large ones about 16.8 mm, a gap of roughly 1.3 mm. Since the equation overestimates real positions, I set the boundaries with margin and pulled the outlets with syringe pumps instead of relying on channel resistance. The snake entrance sits several millimeters downstream of the pinch so the streamlines can spread first, and its narrow entrance is sized to catch the largest particles.
 
 **Iteration 1** had no extra features before the snake. It sorted the large (red) particles well, but the small (green) particles traveled down with them.
 
-<img src="{{ '/assets/img/ufluidic_original_design.jpeg' | relative_url }}" alt="First iteration of the device" style="max-width:100%;">
+<figure>
+  <img src="{{ '/assets/img/ufluidic_original_design-h.jpeg' | relative_url }}" alt="First iteration of the device" style="max-width:100%;">
+  <figcaption>Iteration 1: the snake divider with no added piece before its entrance.</figcaption>
+</figure>
 
 **Iteration 2** added a small angled piece just before the snake entrance, and both sizes reached their correct outlets. My best explanation is that the ideal equation overestimates how far particles sit from the wall, so in the first design the small particles' real streamlines were closer to the large ones than predicted. The added piece likely helped hold the particle sheet steady and aligned to the snake entrance, so the small particles were not lost to the sink.
 
 # Instructions
 
-1. Model the mold in Fusion with parameterized dimensions, 1 mm inlet/outlet posts, and a 3 mm bonding border.
-2. Print the mold on the Form 4 with the bottom face parallel to the vat for a flat surface.
-3. Wash in IPA for under 15 minutes, dry upside down for 30 minutes, then surface cure for 60 seconds without heat. Do not touch the inside of the mold.
-4. Cast 10:1 PDMS and cure it at 55°C overnight.
-5. Plasma treat the PDMS and a glass slide, then bond them.
-6. Attach tubing and syringe pumps, then test.
+**1. Model the mold in Fusion.** I used parameterized dimensions, 1 mm posts for the inlets and outlets, and a 3 mm border with no features for bonding.
 
-<img src="{{ '/assets/img/uFluidic_mold.jpeg' | relative_url }}" alt="Resin printed mold" style="max-width:100%;">
+**2. Print and post-process the mold.** The mold prints on the Form 4 with its bottom face parallel to the vat so the bonding surface is flat. I washed it in IPA for under 15 minutes, dried it upside down for 30 minutes, and surface cured it for 60 seconds without heat, never touching the inside.
 
-<img src="{{ '/assets/img/uFluidic_casting.jpeg' | relative_url }}" alt="Cast PDMS device" style="max-width:100%;">
+<figure>
+  <img src="{{ '/assets/img/uFluidic_mold-h.jpeg' | relative_url }}" alt="Resin printed mold" style="max-width:100%;">
+  <figcaption>The finished mold. The raised channels and posts become voids in the PDMS.</figcaption>
+</figure>
 
-<img src="{{ '/assets/img/uFluidic_Plasma-Treating-Image.jpg' | relative_url }}" alt="Plasma treating the PDMS device and glass slide" style="max-width:100%;">
+**3. Cast the PDMS.** I poured 10:1 PDMS over the mold and cured it at 55°C overnight, then peeled it off.
 
-Three syringe pumps pull from the outlets at set rates while separate pumps feed the particle and buffer inlets.
+<figure>
+  <img src="{{ '/assets/img/uFluidic_casting-h.jpeg' | relative_url }}" alt="Cast PDMS device" style="max-width:100%;">
+  <figcaption>The cast PDMS device with its inlet and outlet holes, ready for bonding.</figcaption>
+</figure>
 
-<img src="{{ '/assets/img/uFluidic_setup.jpeg' | relative_url }}" alt="Testing setup with syringe pumps and microscope" style="max-width:100%;">
+**4. Plasma bond to glass.** Both the PDMS and an extra-wide glass slide are plasma treated, then pressed together to seal the channels.
+
+<figure>
+  <img src="{{ '/assets/img/uFluidic_Plasma-Treating-Image.jpg' | relative_url }}" alt="Plasma treating the PDMS device and glass slide" style="max-width:100%;">
+  <figcaption>The PDMS device and glass slide inside the plasma chamber.</figcaption>
+</figure>
+
+**5. Connect and test.** Three syringe pumps pull from the outlets at set rates while separate pumps feed the particle and buffer inlets, and a USB microscope shows the particles as they separate.
+
+<figure>
+  <img src="{{ '/assets/img/uFluidic_setup.jpeg' | relative_url }}" alt="Testing setup with syringe pumps and microscope" style="max-width:100%;">
+  <figcaption>Testing setup: outlet syringe pumps (right), the bonded chip on the microscope stage, and the live view on the monitor.</figcaption>
+</figure>
 
 # Discussion
 
@@ -88,6 +111,9 @@ Three syringe pumps pull from the outlets at set rates while separate pumps feed
   object-fit: cover;
   object-position: center;
 }
+
+figure { margin: 1.5em 0; }
+figcaption { font-size: 0.85em; text-align: center; font-style: italic; }
 </style>
 
 {% include feature_row type="half" %}
