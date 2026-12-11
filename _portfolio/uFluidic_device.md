@@ -1,6 +1,6 @@
 ---
-title: "Enhanced Pinched Flow Fractionation Device"
-excerpt: "A resin-printed mold and PDMS-cast microfluidic chip that sorts 53-63 μm and 125-150 μm particles into separate outlets using enhanced pinched flow fractionation."
+title: "MicroFluidic Device"
+excerpt: "A resin-printed mold that sorts 53-63 μm and 125-150 μm particles into separate outlets using pinched and laminar flow."
 header:
   image: assets/img/ufluidic_original_design-h.jpeg
   teaser: assets/img/uFluidic_casting-h.jpeg
@@ -24,19 +24,19 @@ feature_row:
   <source src="{{ '/assets/img/uFluidic_video.mp4' | relative_url }}" type="video/mp4">
 </video>
 
-This project uses a resin-printed mold and PDMS casting to make a microfluidic chip that sorts particles by size. I built two iterations, and the second one successfully sent both particle sizes to their own outlets.
+This project uses a resin-printed mold and PDMS casting to make a microfluidic device that sorts particles by size. I built two iterations, and the second one successfully sent both particle sizes to their own outlets.
 
 # Introduction
 
-Pinched flow fractionation (PFF) sorts particles using only laminar flow. Particles enter a narrow pinch segment, and a second buffer stream pushes them all against one wall regardless of size. When the channel suddenly widens, the streamlines spread apart, and each particle follows the streamline its center sits on. Larger particles have centers farther from the wall, so they end up farther across the broad section: [y = (w<sub>p</sub> − D/2)(w<sub>b</sub>/w<sub>p</sub>)](https://doi.org/10.1021/ac049863r).
+Pinched flow fractionation (PFF) sorts particles using only laminar flow. Particles enter a narrow pinch segment, and a second buffer stream pushes them all against one wall regardless of size. When the channel suddenly widens, the streamlines spread apart, and each particle follows the streamline its center sits on. Larger particles have centers farther from the wall, so they end up farther across the broad section.
 
-Enhanced PFF (EPFF) adds a snake-like divider in the broadening section. This creates a sink path that removes most of the particle-free buffer and an enhancing path that captures only the thin, particle-containing sheet and expands it. Because only that sheet is widened, the spacing between particle sizes grows by a factor of (R<sub>E</sub>/R<sub>S</sub> + 1)(d<sub>E</sub>/w<sub>b</sub>), and [Vig and Kristensen](https://doi.org/10.1063/1.3028652) measured up to 70% better separation.
+Enhanced PFF adds a snake-like divider in the broadening section. This creates a path that removes most of the buffer and an enhancing path that captures only the thin, particle-containing sheet. When this component is widened, the spacing between particle sizes grows by a factor of (R<sub>E</sub>/R<sub>S</sub> + 1)(d<sub>E</sub>/w<sub>b</sub>), resulting in significantly better separation.
 
-One application is separating red blood cells from whole blood. Unlike filters, PFF has no membrane to clog and needs no external force field, and the process is continuous (see the [original PFF paper](https://doi.org/10.1021/ac049863r) and the blood-separation work cited in [Vig and Kristensen](https://doi.org/10.1063/1.3028652)).
+One way microfluidic devices can by utilized is by measuring how quickly [red blood cells move through narrow channels](https://pmc.ncbi.nlm.nih.gov/articles/PMC8700079/)). Differences in cell speed can reveal changes linked to oxidative damage and can be compared with standard blood test results. This approach can help assess microcirculation and investigate potential risks, such as treatment-related side effects.
 
 # Design
 
-The chip sorts particles of 53-63 μm and 125-150 μm. The pinch is 0.6 mm wide and the channels are 0.3 mm tall, a 2:1 ratio. The broad section is 19 mm wide, about 63:1. The sketch shows the layout from the two inlets on the left to the three outlets on the right, and the parameters below it drive every dimension.
+The chip sorts particles of 53-63 μm and 125-150 μm. The pinch and channels are both 0.6 mm wide, while the broad section is 19 mm wide. The sketch shows the layout from the two inlets on the left to the three outlets on the right, and the parameters below it determine many of the dimensions.
 
 <figure>
   <img src="{{ '/assets/img/uFluidic_Sketch.png' | relative_url }}" alt="Fusion sketch of the PFF device" style="max-width:100%;">
@@ -45,10 +45,12 @@ The chip sorts particles of 53-63 μm and 125-150 μm. The pinch is 0.6 mm wide 
 
 <figure>
   <img src="{{ '/assets/img/uFluidic_parameters.png' | relative_url }}" alt="Fusion user parameters" style="max-width:100%;">
-  <figcaption>Fusion user parameters. The particle positions from the PFF equation are calculated directly from the pinch and broad widths.</figcaption>
+  <figcaption>Fusion parameters. The particle positions from the PFF equation are calculated directly from the pinch and broad widths.</figcaption>
 </figure>
 
-I placed the outlet boundaries using the PFF equation. Small particles land about 18.1 mm from the bottom wall and large ones about 16.8 mm, a gap of roughly 1.3 mm. Since the equation overestimates real positions, I set the boundaries with margin and pulled the outlets with syringe pumps instead of relying on channel resistance. The snake entrance sits several millimeters downstream of the pinch so the streamlines can spread first, and its narrow entrance is sized to catch the largest particles.
+I placed the outlet boundaries using the PFF equation. Small particles land about 16.3 mm from the bottom wall and large ones about 12.3 mm. Since the equation overestimates real positions, the outlets are pulled with syringe pumps, instead of relying solely on channel resistance. The snake entrance sits several millimeters downstream of the pinch, so the streamlines can spread first, and its narrow entrance catches all the particles.
+
+I experimented with two iterations of device design:
 
 **Iteration 1** had no extra features before the snake. It sorted the large (red) particles well, but the small (green) particles traveled down with them.
 
@@ -57,7 +59,12 @@ I placed the outlet boundaries using the PFF equation. Small particles land abou
   <figcaption>Iteration 1: the snake divider with no added piece before its entrance.</figcaption>
 </figure>
 
-**Iteration 2** added a small angled piece just before the snake entrance, and both sizes reached their correct outlets. My best explanation is that the ideal equation overestimates how far particles sit from the wall, so in the first design the small particles' real streamlines were closer to the large ones than predicted. The added piece likely helped hold the particle sheet steady and aligned to the snake entrance, so the small particles were not lost to the sink.
+**Iteration 2** added a small angled piece just before the snake entrance, and both sizes reached their correct outlets. My best explanation is that the ideal equation overestimates how far particles sit from the wall, so in the first design the small particles' real streamlines were closer to the large ones than predicted. The added piece could have helped to hold the flow steady and aligned to the snake entrance, so the small particles were not lost by sinking. (You can scroll back to the top of this page to watch Iteration 2 in action!)
+
+<figure>
+  <img src="{{ '/assets/img/uFluidic_casting-h.jpeg' | relative_url }}" alt="First iteration of the device" style="max-width:100%;">
+  <figcaption>Iteration 2: the snake divider with an angled piece before its entrance.</figcaption>
+</figure>
 
 # Instructions
 
