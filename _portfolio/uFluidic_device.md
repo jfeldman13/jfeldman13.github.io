@@ -72,25 +72,25 @@ Note in these photos that during testing bubbles from the syringe can enter the 
 
 Here are some important steps to creating a uFluidic device with Resin printing:
 
-1. Model the mold in Fusion. I used parameterized dimensions, 1 mm diameter posts for the inlets and outlets, and a 3 mm border with no features for bonding.
+1.Model the mold in Fusion. I used parameterized dimensions, 1 mm diameter posts for the inlets and outlets, and a 3 mm border with no features for bonding.
 
-2. Print and post-process the mold. The mold prints on the Form 4 with its bottom face parallel to the tank, so the bonding surface is flat. I washed it in IPA for under 15 minutes, dried it upside down for 30 minutes, and surface cured it for 60 seconds without heat.
+2.Print and post-process the mold. The mold prints on the Form 4 with its bottom face parallel to the tank, so the bonding surface is flat. I washed it in IPA for under 15 minutes, dried it upside down for 30 minutes, and surface cured it for 60 seconds without heat.
 
 <figure>
   <img src="{{ '/assets/img/uFluidic_mold-h.jpeg' | relative_url }}" alt="Resin printed mold" style="max-width:100%;">
   <figcaption>The finished mold. The raised channels and posts become voids in the PDMS.</figcaption>
 </figure>
 
-3. Cast the PDMS. Pour 10:1 PDMS over the mold and cure it at 55°C overnight, then peel it off.
+3.Cast the PDMS. Pour 10:1 PDMS over the mold and cure it at 55°C overnight, then peel it off.
 
-4. Plasma bond to glass. Both the PDMS and the extra-wide glass slide are plasma treated, then pressed together to seal the channels.
+4.Plasma bond to glass. Both the PDMS and the extra-wide glass slide are plasma treated, then pressed together to seal the channels.
 
 <figure>
   <img src="{{ '/assets/img/uFluidic_Plasma-Treating-Image.jpg' | relative_url }}" alt="Plasma treating the PDMS device and glass slide" style="max-width:100%;">
   <figcaption>The PDMS device and glass slide inside the plasma chamber.</figcaption>
 </figure>
 
-5. Connect and test. Three syringe pumps pull from the outlets at set rates while separate pumps feed the particle and buffer inlets, and a USB microscope allows us to watch the particles as they separate.
+5.Connect and test. Three syringe pumps pull from the outlets at set rates while separate pumps feed the particle and buffer inlets, and a USB microscope allows us to watch the particles as they separate.
 
 <figure>
   <img src="{{ '/assets/img/uFluidic_setup.jpeg' | relative_url }}" alt="Testing setup with syringe pumps and microscope" style="max-width:100%;">
