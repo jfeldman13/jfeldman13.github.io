@@ -68,43 +68,45 @@ I experimented with two iterations of device design:
 
 # Instructions
 
-**1. Model the mold in Fusion.** I used parameterized dimensions, 1 mm posts for the inlets and outlets, and a 3 mm border with no features for bonding.
+Here are some important steps to creating a uFluidic device with Resin printing:
 
-**2. Print and post-process the mold.** The mold prints on the Form 4 with its bottom face parallel to the vat so the bonding surface is flat. I washed it in IPA for under 15 minutes, dried it upside down for 30 minutes, and surface cured it for 60 seconds without heat, never touching the inside.
+**1. Model the mold in Fusion.** I used parameterized dimensions, 1 mm diameter posts for the inlets and outlets, and a 3 mm border with no features for bonding.
+
+**2. Print and post-process the mold.** The mold prints on the Form 4 with its bottom face parallel to the tank, so the bonding surface is flat. I washed it in IPA for under 15 minutes, dried it upside down for 30 minutes, and surface cured it for 60 seconds without heat.
 
 <figure>
   <img src="{{ '/assets/img/uFluidic_mold-h.jpeg' | relative_url }}" alt="Resin printed mold" style="max-width:100%;">
   <figcaption>The finished mold. The raised channels and posts become voids in the PDMS.</figcaption>
 </figure>
 
-**3. Cast the PDMS.** I poured 10:1 PDMS over the mold and cured it at 55°C overnight, then peeled it off.
+**3. Cast the PDMS.** Pour 10:1 PDMS over the mold and cure it at 55°C overnight, then peel it off.
 
 <figure>
   <img src="{{ '/assets/img/uFluidic_casting-h.jpeg' | relative_url }}" alt="Cast PDMS device" style="max-width:100%;">
   <figcaption>The cast PDMS device with its inlet and outlet holes, ready for bonding.</figcaption>
 </figure>
 
-**4. Plasma bond to glass.** Both the PDMS and an extra-wide glass slide are plasma treated, then pressed together to seal the channels.
+**4. Plasma bond to glass.** Both the PDMS and the extra-wide glass slide are plasma treated, then pressed together to seal the channels.
 
 <figure>
   <img src="{{ '/assets/img/uFluidic_Plasma-Treating-Image.jpg' | relative_url }}" alt="Plasma treating the PDMS device and glass slide" style="max-width:100%;">
   <figcaption>The PDMS device and glass slide inside the plasma chamber.</figcaption>
 </figure>
 
-**5. Connect and test.** Three syringe pumps pull from the outlets at set rates while separate pumps feed the particle and buffer inlets, and a USB microscope shows the particles as they separate.
+**5. Connect and test.** Three syringe pumps pull from the outlets at set rates while separate pumps feed the particle and buffer inlets, and a USB microscope allows us to watch the particles as they separate.
 
 <figure>
   <img src="{{ '/assets/img/uFluidic_setup.jpeg' | relative_url }}" alt="Testing setup with syringe pumps and microscope" style="max-width:100%;">
   <figcaption>Testing setup: outlet syringe pumps (right), the bonded chip on the microscope stage, and the live view on the monitor.</figcaption>
 </figure>
 
-# Discussion
+# Comments
 
-**Why resin printing?** It is fast, cheap, and needs no cleanroom. Unlike SU-8 photolithography, I could print, test, and reprint within days, which let me build two iterations. The Form 4's 50 μm pixel size is fine for channels of 0.3 mm or larger.
+I think resin printing is a great additive manufacturing technique for this project because it is fast and extremely precise with small geometries. I could print, and test iterations easily and was able to build two iterations simultaneously. The Form 4's 50 μm pixel size is fine for channels of 0.6 mm.
 
-**Scaling to more particle sizes.** Adding more outlets and a wider broad section would spread out more size ranges. Devices could also be placed in series, or in parallel to increase throughput, as the original PFF paper suggests.
+If there was a wider range of particle sizes, I would add more outlets and a wider broad section to spread out the size ranges. I would consider the need for additional pinch points, to ensure that laminar flow is consistent throughout. In theory, each particle should fall to its respective outlet if done properly. 
 
-**Lower size limit.** The printer's 50 μm resolution and the surface roughness of the channels limit the smallest usable particle. Particles must also be large relative to the pinch width to align properly against the wall, and a pinch that is too narrow can clog.
+The printer's 50 μm resolution and the surface roughness of the channels limit the smallest usable particle. Particles must also be large relative to the pinch width to align properly against the wall. A pinch that is too narrow can clog. Even in my first iteration, it seemed as if some of the green particles were clumping in the tight space, affecting the movement of the particles.
 
 <style>
 .feature__wrapper .archive__item-teaser {
