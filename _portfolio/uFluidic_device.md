@@ -1,8 +1,7 @@
 ---
 title: "Enhanced Pinched Flow Fractionation Device"
-excerpt: "A resin-printed mold, PDMS-cast microfluidic chip that sorts 53-63 μm and 125-150 μm particles into separate outlets using enhanced pinched flow fractionation (EPFF)."
+excerpt: "A resin-printed mold and PDMS-cast microfluidic chip that sorts 53-63 μm and 125-150 μm particles into separate outlets using enhanced pinched flow fractionation."
 header:
-  image: assets/img/ufluidic_original_design.jpeg
   teaser: assets/img/uFluidic_casting.jpeg
 
 toc: true
@@ -20,139 +19,62 @@ feature_row:
 
 ---
 
-<!-- WRITE IN YOUR OWN WORDS: 2-3 sentence overview of the project. Mention PFF, EPFF, resin printing, and that you built two iterations. -->
-*[Short project overview goes here.]*
+<video autoplay loop muted playsinline controls style="max-width:100%;">
+  <source src="{{ '/assets/img/uFluidic_video.mp4' | relative_url }}" type="video/mp4">
+</video>
 
-<!-- Replace VIDEO_ID with your YouTube video ID -->
-<iframe width="640" height="360" src="https://www.youtube.com/embed/VIDEO_ID" title="Device working" frameborder="0" allowfullscreen style="max-width:100%;"></iframe>
+This project uses a resin-printed mold and PDMS casting to make a microfluidic chip that sorts particles by size. I built two iterations, and the second one successfully sent both particle sizes to their own outlets.
 
 # Introduction
 
-## What is Pinched Flow Fractionation?
+Pinched flow fractionation (PFF) sorts particles using only laminar flow. Particles enter a narrow pinch segment, and a second buffer stream pushes them all against one wall regardless of size. When the channel suddenly widens, the streamlines spread apart, and each particle follows the streamline its center sits on. Larger particles have centers farther from the wall, so they end up farther across the broad section: [y = (w<sub>p</sub> − D/2)(w<sub>b</sub>/w<sub>p</sub>)](https://doi.org/10.1021/ac049863r).
 
-<!-- WRITE: What is PFF, how it works (pinch segment aligns particles to one wall, broadening segment amplifies position by size), and how EPFF's snake-like divider (sink + enhancing path) further separates particles. Keep paragraphs to 3-4 sentences. -->
-*[Your explanation of PFF here.]*
+Enhanced PFF (EPFF) adds a snake-like divider in the broadening section. This creates a sink path that removes most of the particle-free buffer and an enhancing path that captures only the thin, particle-containing sheet and expands it. Because only that sheet is widened, the spacing between particle sizes grows by a factor of (R<sub>E</sub>/R<sub>S</sub> + 1)(d<sub>E</sub>/w<sub>b</sub>), and [Vig and Kristensen](https://doi.org/10.1063/1.3028652) measured up to 70% better separation.
 
-The original relationship for particle position in the broadening segment is:
-
-$$ y_{PFF} = \left(w_p - \frac{D}{2}\right)\frac{w_b}{w_p} $$
-
-*[Briefly explain the variables.]*
-
-## How does enhanced PFF separate further?
-
-<!-- WRITE: explain the sink/enhancing segments and the equation below. -->
-
-$$ y_{EPFF} = \left(\frac{R_E}{R_S} + 1\right)\frac{d_E}{w_p} r_p $$
-
-*[Explain R_E, R_S, d_E, and why maximizing R_E/R_S increases separation.]*
-
-## Application
-
-<!-- WRITE: ONE specific application of sorting small particles, and why PFF beats traditional methods (e.g. filters) for it. Needs at least one hyperlinked primary literature citation. -->
-*[Application and benefits here.]* ([Citation](PASTE_LINK_HERE))
-
-Foundational papers for this project:
-- [Yamada, Nakashima & Seki (2004), *Anal. Chem.* 76, 5465 - original PFF](https://doi.org/10.1021/ac049863r)
-- [Vig & Kristensen (2008), *Appl. Phys. Lett.* 93, 203507 - enhanced PFF](https://doi.org/10.1063/1.3028652)
+One application is separating red blood cells from whole blood. Unlike filters, PFF has no membrane to clog and needs no external force field, and the process is continuous (see the [original PFF paper](https://doi.org/10.1021/ac049863r) and the blood-separation work cited in [Vig and Kristensen](https://doi.org/10.1063/1.3028652)).
 
 # Design
 
-## Critical Dimensions
-
-The device had to separate two particle populations (53-63 μm and 125-150 μm) and sit on a 25 mm x 75 mm slide footprint. The sketch below shows the final layout, including the inlets, the pinch, the broadening section, the snake divider, and the three outlets.
+The chip sorts particles of 53-63 μm and 125-150 μm. The pinch is 0.6 mm wide and the channels are 0.3 mm tall, a 2:1 ratio. The broad section is 19 mm wide, about 63:1. The sketch and Fusion parameters are shown below.
 
 <img src="{{ '/assets/img/uFluidic_Sketch.png' | relative_url }}" alt="Fusion sketch of the PFF device" style="max-width:100%;">
 
-All dimensions were parameterized in Fusion so that the particle positions from Eq. 1 drove the geometry.
-
 <img src="{{ '/assets/img/uFluidic_parameters.png' | relative_url }}" alt="Fusion user parameters" style="max-width:100%;">
 
-| Parameter | Value | Notes |
-|---|---|---|
-| Small particle diameter | 0.053 - 0.063 mm (avg 0.058) | Target range 1 |
-| Large particle diameter | 0.125 - 0.150 mm (avg 0.138) | Target range 2 |
-| Channel height | 0.30 mm | Above the 100 μm printer minimum |
-| Pinch width (w<sub>p</sub>) | 0.60 mm | 2:1 width to height |
-| Pinch length | 3 mm | |
-| Broad width (w<sub>b</sub>) | 19 mm | about 63:1 width to height |
-| Small particle position (y<sub>PFF</sub>) | 18.08 mm | From Eq. 1 |
-| Large particle position (y<sub>PFF</sub>) | 16.82 mm | From Eq. 1 |
-| Predicted gap between populations | about 1.26 mm | Idealized; real gap is smaller |
-| Wide enhancing segment width | 9.5 mm | `width_wide` |
-| Wide enhancing segment length | 12 mm | `length_wide` |
-| Narrow enhancing segment length | 4 mm | `length_narrow` |
+I placed the outlet boundaries using the PFF equation. Small particles land about 18.1 mm from the bottom wall and large ones about 16.8 mm, a gap of roughly 1.3 mm. Since the equation overestimates real positions, I set the boundaries with margin and pulled the outlets with syringe pumps instead of relying on channel resistance. The snake entrance sits several millimeters downstream of the pinch so the streamlines can spread first, and its narrow entrance is sized to catch the largest particles.
 
-## Outlet Boundaries and Snake Placement
-
-<!-- WRITE: How YOU decided where to put the small/large/buffer outlet boundaries and the snake entrance. Use the numbers above (y positions, 1.26 mm gap), the resistance equation, and the 5-10 mm rule for the snake entrance distance from the pinch. -->
-*[Your reasoning here.]*
-
-## Iteration 1 vs. Iteration 2
-
-I built two versions of the chip. The second added a small piece in the middle of the broadening section, just before the snake entrance (visible in the sketch above).
+**Iteration 1** had no extra features before the snake. It sorted the large (red) particles well, but the small (green) particles traveled down with them.
 
 <img src="{{ '/assets/img/ufluidic_original_design.jpeg' | relative_url }}" alt="First iteration of the device" style="max-width:100%;">
 
-<!-- WRITE: describe what the added piece is and why you added it. -->
-*[Describe the change.]*
+**Iteration 2** added a small angled piece just before the snake entrance, and both sizes reached their correct outlets. My best explanation is that the ideal equation overestimates how far particles sit from the wall, so in the first design the small particles' real streamlines were closer to the large ones than predicted. The added piece likely helped hold the particle sheet steady and aligned to the snake entrance, so the small particles were not lost to the sink.
 
 # Instructions
 
-<!-- WRITE: brief ordered list of the most important steps. Suggested skeleton below; rewrite in your own words and trim. -->
-
-1. *Design the mold in Fusion with parameterized dimensions.*
-2. *Print the mold on the Form 4 (bottom face flat to the vat).*
-3. *Wash in IPA, dry, surface cure, remove supports.*
-4. *Cast PDMS (10:1) and cure.*
-5. *Plasma treat the PDMS and a glass slide, then bond.*
-6. *Connect tubing and syringe pumps, then test.*
-
-## Mold
+1. Model the mold in Fusion with parameterized dimensions, 1 mm inlet/outlet posts, and a 3 mm bonding border.
+2. Print the mold on the Form 4 with the bottom face parallel to the vat for a flat surface.
+3. Wash in IPA for under 15 minutes, dry upside down for 30 minutes, then surface cure for 60 seconds without heat. Do not touch the inside of the mold.
+4. Cast 10:1 PDMS and cure it at 55°C overnight.
+5. Plasma treat the PDMS and a glass slide, then bond them.
+6. Attach tubing and syringe pumps, then test.
 
 <img src="{{ '/assets/img/uFluidic_mold.jpeg' | relative_url }}" alt="Resin printed mold" style="max-width:100%;">
 
-## Casting
-
 <img src="{{ '/assets/img/uFluidic_casting.jpeg' | relative_url }}" alt="Cast PDMS device" style="max-width:100%;">
-
-## Plasma Treating
 
 <img src="{{ '/assets/img/uFluidic_Plasma-Treating-Image.jpg' | relative_url }}" alt="Plasma treating the PDMS device and glass slide" style="max-width:100%;">
 
-## Testing Setup
-
-Three syringe pumps pull fluid out of the three outlets at set rates, while separate pumps drive the particle and buffer inlets.
+Three syringe pumps pull from the outlets at set rates while separate pumps feed the particle and buffer inlets.
 
 <img src="{{ '/assets/img/uFluidic_setup.jpeg' | relative_url }}" alt="Testing setup with syringe pumps and microscope" style="max-width:100%;">
 
-# Results
-
-<!-- WRITE: your results for each iteration. Add the flow rates you used. -->
-
-**Iteration 1 (no middle piece):** the large (red) particles sorted well, but the small (green) particles also traveled down with the large ones.
-
-**Iteration 2 (with middle piece):** both sizes entered their intended outlets. This was one of the few successful devices in the class.
-
-## Why did the second iteration work?
-
-<!-- WRITE: your explanation. See the notes in the chat for hypotheses to evaluate. -->
-*[Your explanation here.]*
-
 # Discussion
 
-## Why resin printing?
+**Why resin printing?** It is fast, cheap, and needs no cleanroom. Unlike SU-8 photolithography, I could print, test, and reprint within days, which let me build two iterations. The Form 4's 50 μm pixel size is fine for channels of 0.3 mm or larger.
 
-*[Your answer here.]*
+**Scaling to more particle sizes.** Adding more outlets and a wider broad section would spread out more size ranges. Devices could also be placed in series, or in parallel to increase throughput, as the original PFF paper suggests.
 
-## Scaling to a wider range of particle sizes
-
-*[Your answer here.]*
-
-## What sets the lower limit on particle size?
-
-<!-- Hint: printer pixel size (50 μm) / surface roughness, pinch width, diffusion, etc. Write in your own words. -->
-*[Your answer here.]*
+**Lower size limit.** The printer's 50 μm resolution and the surface roughness of the channels limit the smallest usable particle. Particles must also be large relative to the pinch width to align properly against the wall, and a pinch that is too narrow can clog.
 
 <style>
 .feature__wrapper .archive__item-teaser {
