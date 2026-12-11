@@ -80,7 +80,7 @@ Here are some important steps to creating a uFluidic device with Resin printing:
 4.Plasma bond to glass. Both the PDMS and the extra-wide glass slide are plasma treated, then pressed together to seal the channels.
 
 <figure>
-  <img src="{{ '/assets/img/uFluidic_Plasma-Treating-Image.jpeg' | relative_url }}" alt="Plasma treating the PDMS device and glass slide" style="max-width:100%;">
+  <img src="{{ '/assets/img/Plasma-Treating-Image.jpg' | relative_url }}" alt="Plasma treating the PDMS device and glass slide" style="max-width:100%;">
   <figcaption>The PDMS device and glass slide inside the plasma chamber.</figcaption>
 </figure>
 
