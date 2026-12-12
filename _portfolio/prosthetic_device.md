@@ -1,6 +1,6 @@
 ---
 title: "Ultrasound Probe Prosthetic"
-excerpt: "A multimaterial prosthetic, made from a rigid pSLS shell and a flexible TPU holder, that lets an ER nurse with no fingers hold both slim and large ultrasound probes."
+excerpt: "A pSLS and TPU prosthetic that lets an ER nurse with no fingers hold both ultrasound probes."
 header:
   image: assets/img/prosthetic_in_use.jpeg
   teaser: assets/img/prosthetic_in_use.jpeg
@@ -20,29 +20,29 @@ This project is a custom prosthetic that holds an ultrasound probe for Ellie, a 
 
 # Ellie's Need
 
-Ellie uses ultrasound machines daily, but she cannot grip a probe the way most people do. Her current solution is tape, which has two problems. The probe shifts over time and whenever she applies pressure, and the tape looks makeshift, so Ellie joked that she has to reassure patients she knows what she is doing.
+Ellie uses ultrasound machines daily, but she cannot grip a probe the way most people do. Her current solution is tape, but probe shifts over time and whenever she applies pressure. The tape looks makeshift, so Ellie wanted a solution which appear more professional.
 
 From our discussion with Ellie, the design had to meet a few criteria:
-- Fit both the slim and the large probe.
-- Keep the probe close to her palm, ideally with one degree of freedom, since she has significant wrist mobility.
+- Account for both the slim and the large probe.
+- Keep the probe close to her palm, ideally with one degree of freedom.
 - Hold the probe securely under pressure, and look professional.
-- Stand up to germicidal wipes and be suitable for skin contact.
+- Withstand germicidal wipes and be suitable for skin contact.
 
 # Top-Down Modeling
 
-I used top-down modeling in Fusion. I started by importing the 3D scan of Ellie's hand and arm into the model, then brought in the slim and large probes with their handles overlapping near her palm. Each part of the prosthetic was modeled as its own component, and the scan and probes drove their geometry.
+I used top-down modeling in Fusion to create this model. I started by importing the 3D scan of Ellie's hand and arm into the model, then brought in the slim and large probes, with their handles overlapping near her palm. Each part of the prosthetic was modeled as its own component, and the hand scan and probes determined the geometry of the prosthetic.
 
-Standard joints positioned separately modeled components, while as-built joints tied together parts already in position, including the probes and Ellie's hand. This let me test how every component related to the others and work on one without breaking the rest.
+Standard joints positioned separately modeled components, while as-built joints tied together parts already in position, including the probes and Ellie's hand. This let me test how every component related to the others, while working on one component without affecting the rest.
 
-Two components were modeled in context:
-- **TPU holder:** an elliptical shape sized to the probe dimensions, so each probe is held snugly. It has a dovetail on its exterior.
-- **Rigid shell:** it follows the scan of Ellie's arm, spanning down part of her forearm, with a dovetail pocket for the TPU holder and two slots on each side for silicone wristbands.
+Two components were modeled for the prosthetic:
+- TPU holder: an elliptical shape sized to the probe dimensions, so each probe is held snugly. It has a dovetail on its exterior.
+- Rigid shell: it follows the scan of Ellie's arm, spanning down part of her forearm, with a dovetail pocket for the TPU holder and two slots on each side for silicone wristbands.
 
 # Design Decisions
 
-Using TPU for the holder was the key choice. Its flexibility lets the probe slot in and out easily, and it is still tight enough to stay put during use. The dovetail on the TPU locks into the rigid part, so the two behave as one piece without any hardware.
+Using TPU for the holder was key for flexibility, letting the probe slot in and out easily but still tight enough to stay put during use. The dovetail on the TPU locks into the rigid part, so the two behave as one piece without any additional hardware.
 
-The rigid part was originally printed in ABS on an FFF printer. I changed to pSLS because it was more accurate and avoided printing errors such as zits. The wristbands were also an iteration: I planned to use one band, but adding a second provided significantly more stability.
+The rigid part was originally printed in ABS on a FFF printer. I changed to pSLS because it was more accurate, and avoided printing errors such as zits. The second wristband were also another iteration. I planned to use one band, but adding a second provided significantly more stability.
 
 <figure>
   <img src="{{ '/assets/img/prosthetic_iterations.jpeg' | relative_url }}" alt="Iterations of the prosthetic" style="max-width:100%;">
@@ -51,7 +51,7 @@ The rigid part was originally printed in ABS on an FFF printer. I changed to pSL
 
 # Material Choice
 
-The rigid shell is pSLS (nylon powder), which is durable and more accurate than my FFF prints. TPU holds the probe, and the silicone wristbands are what touch Ellie's arm. Nylon and TPU are generally resistant to the isopropyl alcohol and quaternary ammonium compounds in germicidal wipes, so the prosthetic should be wipeable between patients. As a prototype, it has not been tested for long-term chemical exposure or certified as biocompatible, and a production version would need both.
+The rigid shell is pSLS, which is durable and more accurate than my FFF prints. TPU holds the probe, and the silicone wristbands are what touch Ellie's arm. Nylon and TPU are generally resistant to the alcohol and ammonium compounds in germicidal wipes, so the prosthetic should be wipeable between patients. As a prototype, it has not been tested for long-term chemical exposure or certified as biocompatible, and a final version should be further confirmed as safe.
 
 # Testing
 
@@ -60,9 +60,9 @@ The rigid shell is pSLS (nylon powder), which is durable and more accurate than 
   <figcaption>The prosthetic strapped on with both silicone wristbands, holding a probe against the palm.</figcaption>
 </figure>
 
-I tested the prosthetic with Ellie. As intended, it stayed secure in her palm, and the probe could be switched in and out of the holder and stayed in tightly during use.
+I tested the prosthetic with Ellie. As intended, it held secure in her palm, and the probe could be switched in and out of the holder and stayed in tightly during use.
 
-Ellie also gave feedback. She said she would hold the prosthetic in a different orientation than I designed for, which made scanning more difficult. Because of her wrist flexibility, she would also have liked another degree of freedom in the probe's movement.
+Ellie also gave feedback. She said she would hold the prosthetic in a different orientation than I designed for, whose direction could make scanning more difficult. Because of her wrist flexibility, she would also have liked another degree of freedom in the probe's movement embedded into the design.
 
 # Limitations and Next Steps
 
