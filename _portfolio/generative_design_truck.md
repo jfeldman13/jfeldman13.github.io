@@ -101,7 +101,7 @@ I printed the design in nylon on the pSLS printer. The nylon part is for fit and
 
 <video controls muted loop playsinline width="640" style="max-width:100%;">
   <source src="{{ '/assets/video/turning_video.mp4' | relative_url }}" type="video/mp4">
-  <source src="{{ '/assets/video/turning_video.MOV' | relative_url }}" type="video/quicktime">
+  <source src="{{ 'assets/img/turning_video.MOV' | relative_url }}" type="video/quicktime">
   Your browser does not support the video tag.
 </video>
 
