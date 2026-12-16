@@ -111,7 +111,7 @@ The truck turns about the pivot and kingpin with enough clearance around the piv
 
 <video controls muted loop playsinline width="640" style="max-width:100%;">
   <source src="{{ '/assets/video/pulley_video.mp4' | relative_url }}" type="video/mp4">
-  <source src="{{ '/assets/video/pulley_video.mov' | relative_url }}" type="video/quicktime">
+  <source src="{{ 'assets/img/pulley_video.mov' | relative_url }}" type="video/quicktime">
   Your browser does not support the video tag.
 </video>
 
