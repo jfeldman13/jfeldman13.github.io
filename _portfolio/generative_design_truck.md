@@ -15,7 +15,6 @@ toc_icon: bars
 This project uses Fusion generative design to create a lightweight electric skateboard truck hanger with an integrated motor mount for a Flipsky 6374 brushless motor (8 Nm of torque). A normal truck needs a hanger, an axle and a separate motor bracket. Here the solver is asked to merge all three into a single part that carries the rider, the carving loads and the belt-driven motor torque. I ran the study in two powder bed fusion metals, AlSi10Mg aluminum and 17-4 PH stainless steel, and printed one nylon pSLS prototype to check fit, clearance and assembly.
 
 # CAD Models
-
 ## 17-4 PH Stainless Steel (standalone)
 
 <iframe src="https://vanderbilt643.autodesk360.com/shares/public/SH0b002QT4f665d759cfa29f2204e4b4f8a9?mode=embed" width="640" height="480" allowfullscreen="true" webkitallowfullscreen="true" mozallowfullscreen="true" frameborder="0" style="max-width:100%;"></iframe>
@@ -24,17 +23,10 @@ This project uses Fusion generative design to create a lightweight electric skat
 
 <iframe src="https://vanderbilt643.autodesk360.com/shares/public/SH0b002QT4f665d759cfd3c34379eb5ae8c9?mode=embed" width="640" height="480" allowfullscreen="true" webkitallowfullscreen="true" mozallowfullscreen="true" frameborder="0" style="max-width:100%;"></iframe>
 
-# Assembly Render
 
-<figure>
-  <img src="{{ '/assets/img/hanger_render.PNG' | relative_url }}" alt="Render of the truck assembly with the generative design hanger and motor mount" style="max-width:100%;">
-  <figcaption>Rendering of the completed truck assembly with the generative design hanger, motor, belt and wheels.</figcaption>
-</figure>
-
-# Study Setup
+# Generative Design Setup
 
 ## Preserve and Obstacle Geometry
-
 Before running the study I defined what the solver must keep and what it must stay away from. Green is preserve geometry and red is obstacle geometry.
 
 <figure>
@@ -42,19 +34,24 @@ Before running the study I defined what the solver must keep and what it must st
   <figcaption>Preserve (green) and obstacle (red) geometry in the generative design workspace.</figcaption>
 </figure>
 
-**Preserve geometry**
-- **Axle ends:** the bearing seats keep their diameter and spacing, so the wheels still fit.
-- **Pivot nose:** the interface that sits in the pivot cup.
-- **Kingpin / bushing seat:** a flat ring so the bushings sit correctly.
-- **Motor plate hole liners:** thin rings around the four mounting slots and the shaft clearance hole, so their size, shape and location do not change. The rest of the plate is free to be reshaped.
+**Preserve geometry included:**
+- Axle ends: the bearing seats keep their diameter and spacing, so the wheels still fit.
+- Pivot nose: the interface that sits in the pivot cup.
+- Kingpin / bushing seat: a flat ring so the bushings sit correctly.
+- Motor plate hole liners: thin rings around the four mounting slots and the shaft clearance hole, so their size, shape and location do not change. The rest of the plate is free to be reshaped.
 
-**Obstacle geometry**
+**Obstacle geometry included:**
 - The wheels and bearings, the motor body, and the pulley and timing belt envelope, so the belt can rotate freely without touching the hanger.
 - The baseplate, pivot cup, kingpin and bushing hardware, so the hanger can be installed and can turn.
 
-**Structural constraints.** The pivot nose and the kingpin seat ring are fixed supports. In reality these are compliant (a pivot cup and TPU bushings), but generative design needs stationary geometry to push loads into. Following the assignment, no constraints were placed on the axle ends or the motor plate, so those regions respond freely to the applied loads.
+## Structural Constraints
+The pivot nose and the kingpin seat ring are fixed supports. In reality these are compliant (a pivot cup and TPU bushings), but generative design needs stationary geometry to push loads into. Following the assignment, no constraints were placed on the axle ends or the motor plate, so those regions respond freely to the applied loads.
 
-**Study settings.** Objective: minimize mass. Minimum safety factor: 2. Manufacturing method: Unrestricted. Materials: AlSi10Mg and 17-4 PH stainless steel.
+## Study settings
+Objective: minimize mass 
+Minimum safety factor: 2
+Manufacturing method: Unrestricted 
+Materials: AlSi10Mg and 17-4 PH stainless steel
 
 ## Loads
 
@@ -72,17 +69,17 @@ All force and moment loads use "per entity" so the totals above are the sum over
 
 # Results
 
-The 17-4 PH stainless steel result is listed below. The AlSi10Mg values are filled in from the aluminum study.
+For evaluation of generative design parts, here are some statistics from the the 17-4 PH stainless steel generated part:
 
-| Property | 17-4 PH Stainless Steel | AlSi10Mg Aluminum |
-|---|---|---|
-| Manufacturing method | Unrestricted | Unrestricted |
-| Volume (mm³) | 54,838 | TBD |
-| Mass (kg) | 0.428 | TBD |
-| Max von Mises stress (MPa) | 44.4 | TBD |
-| Safety factor limit | 2 | 2 |
-| Min safety factor | 13.5 | TBD |
-| Max displacement (mm) | 0.124 | TBD |
+| Property | 17-4 PH Stainless Steel |
+|---|---|
+| Manufacturing method | Unrestricted |
+| Volume (mm³) | 54,838 |
+| Mass (kg) | 0.428 |
+| Max von Mises stress (MPa) | 44.4 |
+| Safety factor limit | 2 |
+| Min safety factor | 13.5 |
+| Max displacement (mm) | 0.124 |
 
 # Prototype
 
