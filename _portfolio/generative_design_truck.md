@@ -1,6 +1,6 @@
 ---
 title: "Skateboard Truck and Mount with Generative Design"
-excerpt: "A generative design skateboard truck hanger that merges the hanger, axle and brushless motor mount into one lightweight part, studied in AlSi10Mg aluminum and 17-4 PH stainless steel and prototyped in nylon pSLS."
+excerpt: "A generative design skateboard truck connecting the hanger and motor mount, with aluminum and stainless steel iterations."
 header:
   image: assets/img/hanger_render.PNG
   teaser: assets/img/hanger_render.PNG
