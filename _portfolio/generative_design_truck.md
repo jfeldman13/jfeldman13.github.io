@@ -12,7 +12,7 @@ toc_icon: bars
 
 ---
 
-This project uses Fusion generative design to create a lightweight electric skateboard truck hanger with an integrated motor mount for a Flipsky 6374 brushless motor (8 Nm of torque). A normal truck needs a hanger, an axle and a separate motor bracket. Here the solver is asked to merge all three into a single part that carries the rider, the carving loads and the belt-driven motor torque. I ran the study in two powder bed fusion metals, AlSi10Mg aluminum and 17-4 PH stainless steel, and printed one nylon pSLS prototype to check fit, clearance and assembly.
+This project uses Fusion's generative design to create a lightweight electric skateboard truck hanger with an integrated motor mount for a Flipsky 6374 motor. A normal truck needs a hanger, an axle, and a separate motor bracket. This project utilizes the genrative design solver to merge all three into a single part that carries the rider, the carving loads, and the belt-driven motor torque. I ran the study in two fusion metals, AlSi10Mg aluminum and 17-4 PH stainless steel, and printed one nylon pSLS prototype to check fit, clearance and assembly.
 
 # CAD Models
 ## 17-4 PH Stainless Steel (standalone)
@@ -35,17 +35,18 @@ Before running the study I defined what the solver must keep and what it must st
 </figure>
 
 **Preserve geometry included:**
-- Axle ends: the bearing seats keep their diameter and spacing, so the wheels still fit.
-- Pivot nose: the interface that sits in the pivot cup.
-- Kingpin / bushing seat: a flat ring so the bushings sit correctly.
-- Motor plate hole liners: thin rings around the four mounting slots and the shaft clearance hole, so their size, shape and location do not change. The rest of the plate is free to be reshaped.
+- Axle ends: by maintaining their diameter and spacing, the wheels still fit.
+- Pivot nose: the part that sits in the pivot cup and aids with turning motions.
+- Kingpin / bushing seat: a flat ring so the hanger sits correctly in the middle.
+- Motor plate hole liners: thin rings around the four mounting slots and the shaft clearance hole, so their size, shape and location do not change. The rest of the plate is free to be removed.
 
 **Obstacle geometry included:**
 - The wheels and bearings, the motor body, and the pulley and timing belt envelope, so the belt can rotate freely without touching the hanger.
 - The baseplate, pivot cup, kingpin and bushing hardware, so the hanger can be installed and can turn.
+All these obstacles ensure that the generated part will not intrude on other necessary parts of the board.
 
 ## Structural Constraints
-The pivot nose and the kingpin seat ring are fixed supports. In reality these are compliant (a pivot cup and TPU bushings), but generative design needs stationary geometry to push loads into. Following the assignment, no constraints were placed on the axle ends or the motor plate, so those regions respond freely to the applied loads.
+The pivot nose and the kingpin seat ring are fixed supports. Generative design needs stationary geometry to push loads into. No constraints were placed on the axle ends or the motor plate, so those regions respond freely to the applied loads.
 
 ## Study settings
 Objective: minimize mass 
@@ -57,19 +58,18 @@ Materials: AlSi10Mg and 17-4 PH stainless steel
 
 | Name | Magnitude | Location | Short rationale |
 |---|---|---|---|
-| Gravity | 9.807 m/s², pointing down | Entire part | Includes the self-weight of the hanger. |
-| Motor weight | 1.75 N per face × 20 faces = **35 N**, −Z | The 20 faces of the motor plate hole liners | The motor hangs off the plate and loads it vertically, especially over bumps. |
-| Motor torque | 400 N·mm per face × 20 faces = **8,000 N·mm (8 N·m)** | The same 20 faces, moment axis set by angles (X 90°, Y 0°, Z 0°) | The Flipsky 6374's 8 N·m torque must be reacted by the plate, which is what forces the solver to connect the mount to the axle. |
-| Rider vertical load | 125 N per face × 2 = **250 N**, −Z | Both axle ends | Rider weight carried through the wheels into the axle. |
-| Longitudinal (drive / braking) load | 210 N per face × 2 = **420 N**, −Y | Both axle ends | Push at the wheels during acceleration, braking and traction, along the direction of travel. |
-| Lateral (carving) load | 450 N per face × 2 = **900 N**, +X | Both axle ends | Sideways force at the wheels during carving and turning. It bends the axle and twists the hanger toward the pivot. |
-| Fixed supports | Fixed | Pivot nose and kingpin seat ring | Where loads transfer back into the truck. |
+| Gravity | 9.807 m/s², pointing down | Entire part | Universal force which affects the entire part. |
+| Motor weight | 1.75 N per face × 20 faces = 35 N, −Z | The 20 faces inside the motor plate hole liners | The motor hangs off the plate and pushes a downward load on the plate, especially over bumps. |
+| Motor torque | 400 N·mm per face × 20 faces = 8,000 N·mm | The same 20 faces, in a motion counter to the screw. | The 8,000 N·mm torque must be withstood by the plate, which additionally connects to the the axle. |
+| Rider vertical load | 125 N per face × 2 = 250 N, −Z | Both axle ends | Rider weight carried through the wheels into the axle. |
+| Longitudinal (drive / braking) load | 210 N per face × 2 = 420 N, −Y | Both axle ends | Push at the wheels during acceleration, braking and traction, along the direction of travel. |
+| Lateral (carving) load | 450 N per face × 2 = 900 N, +X | Both axle ends | Sideways force at the wheels during carving and turning. |
 
-All force and moment loads use "per entity" so the totals above are the sum over the selected faces.
+All force and moment loads are "per entity," meaning that the totals above divded over the selected faces each load is placed upon.
 
 # Results
 
-For evaluation of generative design parts, here are some statistics from the the 17-4 PH stainless steel generated part:
+For evaluation of generative design parts, here are some statistics from the the 17-4 PH stainless steel generated part, which are taken from the generative design "explore" workspace:
 
 | Property | 17-4 PH Stainless Steel |
 |---|---|
@@ -115,7 +115,7 @@ The truck turns about the pivot and kingpin with enough clearance around the piv
   Your browser does not support the video tag.
 </video>
 
-Turning the motor pulley by hand drives the timing belt, the wheel pulley and the wheel, with the belt and pulleys rotating freely without contacting the hanger.
+Turning the motor pulley (by hand as an example) drives the belt, the wheel pulley, and the wheel, with the belt and pulleys rotating freely without contacting the hanger.
 
 # Discussion
 
