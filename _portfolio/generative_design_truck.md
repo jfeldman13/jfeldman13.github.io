@@ -12,7 +12,7 @@ toc_icon: bars
 
 ---
 
-This project uses Fusion's generative design to create a lightweight electric skateboard truck hanger with an integrated motor mount for a Flipsky 6374 motor. A normal truck needs a hanger, an axle, and a separate motor bracket. This project utilizes the genrative design solver to merge all three into a single part that carries the rider, the carving loads, and the belt-driven motor torque. I ran the study in two fusion metals, AlSi10Mg aluminum and 17-4 PH stainless steel, and printed one nylon pSLS prototype to check fit, clearance and assembly.
+This project uses Fusion's generative design to create an electric skateboard truck hanger with an integrated motor mount for a Flipsky 6374 motor. A normal truck needs a hanger, an axle, and a separate motor bracket. This project utilizes the genrative design solver to merge all three into a single part. I ran the study in two fusion metals, AlSi10Mg aluminum and 17-4 PH stainless steel, and printed one nylon pSLS prototype to check fit, clearance and assembly.
 
 # CAD Models
 ## 17-4 PH Stainless Steel (standalone)
