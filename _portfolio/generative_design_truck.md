@@ -100,9 +100,8 @@ I printed the design in nylon on the pSLS printer. The nylon part is for fit and
 ## Turning
 
 <video controls muted loop playsinline width="640" style="max-width:100%;">
-  <source src="{{ '/assets/video/turning_video.mp4' | relative_url }}" type="video/mp4">
-  <source src="{{ 'assets/img/turning_video.MOV' | relative_url }}" type="video/quicktime">
-  Your browser does not support the video tag.
+  <source src="{{ '/assets/img/turning_video.mp4' | relative_url }}" type="video/mp4">
+  <a href="{{ '/assets/img/turning_video.mp4' | relative_url }}">Download the turning video</a>
 </video>
 
 The truck turns about the pivot and kingpin with enough clearance around the pivot point.
@@ -110,12 +109,11 @@ The truck turns about the pivot and kingpin with enough clearance around the piv
 ## Motor, Pulley, Belt and Wheels
 
 <video controls muted loop playsinline width="640" style="max-width:100%;">
-  <source src="{{ '/assets/video/pulley_video.mp4' | relative_url }}" type="video/mp4">
-  <source src="{{ 'assets/img/pulley_video.mov' | relative_url }}" type="video/quicktime">
-  Your browser does not support the video tag.
+  <source src="{{ '/assets/img/pulley_video.mp4' | relative_url }}" type="video/mp4">
+  <a href="{{ '/assets/img/pulley_video.mp4' | relative_url }}">Download the pulley video</a>
 </video>
 
-Turning the motor pulley (by hand as an example) drives the belt, the wheel pulley, and the wheel, with the belt and pulleys rotating freely without contacting the hanger.
+Turning the motor pulley by hand drives the timing belt, the wheel pulley and the wheel, with the belt and pulleys rotating freely without contacting the hanger.
 
 # Discussion
 
