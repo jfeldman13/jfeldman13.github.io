@@ -59,10 +59,10 @@ Materials: AlSi10Mg and 17-4 PH stainless steel
 | Name | Magnitude | Location | Short rationale |
 |---|---|---|---|
 | Gravity | 9.807 m/s², pointing down | Entire part | Universal force which affects the entire part. |
-| Motor weight | 1.75 N per face × 20 faces = 35 N, −Z | The 20 faces inside the motor plate hole liners | The motor hangs off the plate and pushes a downward load on the plate, especially over bumps. |
-| Motor torque | 400 N·mm per face × 20 faces = 8,000 N·mm | The same 20 faces, in a motion counter to the screw. | The 8,000 N·mm torque must be withstood by the plate, which additionally connects to the the axle. |
-| Rider vertical load | 125 N per face × 2 = 250 N, −Z | Both axle ends | Rider weight carried through the wheels into the axle. |
-| Longitudinal (drive / braking) load | 210 N per face × 2 = 420 N, −Y | Both axle ends | Push at the wheels during acceleration, braking and traction, along the direction of travel. |
+| Motor weight | 1.75 N per face * 20 faces = 35 N, −Z | The 20 faces inside the motor plate hole liners | The motor hangs off the plate and pushes a downward load on the plate, especially over bumps. |
+| Motor torque | 400 N·mm per face * 20 faces = 8,000 N·mm | The same 20 faces, in a motion counter to the screw. | The 8,000 N·mm torque must be withstood by the plate, which additionally connects to the the axle. |
+| Rider vertical load | 125 N per face * 2 = 250 N, −Z | Both axle ends | Rider weight carried through the wheels into the axle. |
+| Longitudinal (drive / braking) load | 210 N per face * 2 = 420 N, −Y | Both axle ends | Push at the wheels during acceleration, braking and traction, along the direction of travel. |
 | Lateral (carving) load | 450 N per face × 2 = 900 N, +X | Both axle ends | Sideways force at the wheels during carving and turning. |
 
 All force and moment loads are "per entity," meaning that the totals above divded over the selected faces each load is placed upon.
