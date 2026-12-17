@@ -117,8 +117,7 @@ Turning the motor pulley by hand drives the timing belt, the wheel pulley and th
 
 # Discussion
 
-Here is an analysis on generative design and the creation of the parts.
-
+Here are some of my thoughts on generative design and part creation:
 ## Powder Bed Fusion and Generative Design
 
 I believe generative design and powder bed fusion (PBF) complement each other well. A generative solver puts material only where load needs to travel, so its output is full of minimalist shapes, merged features, and internal voids that other processes may be more inefficient in. PBF builds a part layer by layer inside a bed of supporting powder, so geometric complexity adds little cost, and features that used to be separate parts can be built as one. Generative design supplies the geometry that uses that freedom, and PBF is the process actually makes it. Aerospace and automotive industries should care most because larger mass burns more fuel, and fewer parts means fewer joints, and inspection points.
